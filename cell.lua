@@ -59,16 +59,12 @@ end
 
 function cell:rightclick(x, y)
     if self:click(x, y) then
-        self.goal = not self.goal
-        if self.goal then
-            self.state = false
-        else
-            self.state = true
-        end
+        self.goal = true
+        self.state = true
+    else
+        self.goal = false
     end
 end
 
-function celL:searched()
-    self.searched = true
-end
+
 return cell

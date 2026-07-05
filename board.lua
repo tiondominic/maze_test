@@ -51,13 +51,17 @@ function board:leftclick(x, y)
 end
 
 function board:rightclick(x, y)
+    local clickedAny = false
+
     for _, row in ipairs(self.cells) do
         for _, cell in ipairs(row) do
-            if cell.goal then
+            if cell:click(x, y) then
+                cell.goal = true
+                cell.state = true
+                clickedAny = true
+            else
                 cell.goal = false
             end
-            cell:rightclick(x, y)
-
         end
     end
 end
